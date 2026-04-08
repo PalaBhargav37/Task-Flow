@@ -191,7 +191,7 @@ For production:
 
 👨‍💻 Author
 
-Manoj Kumar Sahoo
+Pala Bhargav
 Full Stack Developer (Java + Angular)
 
 ------------------------------------------------------------
