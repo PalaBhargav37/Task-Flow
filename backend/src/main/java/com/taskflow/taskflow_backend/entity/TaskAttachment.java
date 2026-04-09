@@ -13,26 +13,29 @@ import java.time.LocalDateTime;
 @Builder
 public class TaskAttachment {
 
+    // ===============================
+    // PRIMARY KEY
+    // ===============================
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     // ===============================
-    // FK → tasks (CASCADE handled by Task entity)
+    // FK → TASK
     // ===============================
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "task_id", nullable = false)
     private Task task;
 
     // ===============================
-    // FK → users (uploader)
+    // FK → USER (UPLOADER)
     // ===============================
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "uploader_id", nullable = false)
     private User uploader;
 
     // ===============================
-    // METADATA
+    // FILE METADATA
     // ===============================
     @Column(name = "original_name", nullable = false)
     private String originalName;
@@ -44,9 +47,10 @@ public class TaskAttachment {
     private Long fileSizeBytes;
 
     // ===============================
-    // BLOB — actual file bytes
+    // FILE DATA (BLOB - FIXED)
     // ===============================
-    @Column(name = "file_data", nullable = false, columnDefinition = "bytea")
+    @Lob
+    @Column(name = "file_data", nullable = false, columnDefinition = "LONGBLOB")
     private byte[] fileData;
 
     // ===============================
@@ -55,8 +59,11 @@ public class TaskAttachment {
     @Column(name = "uploaded_at", nullable = false, updatable = false)
     private LocalDateTime uploadedAt;
 
+    // ===============================
+    // AUTO SET TIMESTAMP
+    // ===============================
     @PrePersist
     protected void onCreate() {
-        uploadedAt = LocalDateTime.now();
+        this.uploadedAt = LocalDateTime.now();
     }
 }
